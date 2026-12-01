@@ -2,8 +2,7 @@
 
 The React dashboard is derived from the Admin-Dashboard-Template included in
 the supplied project. Its MIT license, copyright notice, and disclaimer are
-preserved in [`frontend/LICENSE`](frontend/LICENSE). The original template
-README is preserved in [`docs/UPSTREAM_DASHBOARD.md`](docs/UPSTREAM_DASHBOARD.md).
+preserved in [`frontend/LICENSE`](frontend/LICENSE).
 
 Third-party Python and JavaScript dependencies retain their own licenses;
 they are not distributed in this source archive. See `requirements.txt`,
