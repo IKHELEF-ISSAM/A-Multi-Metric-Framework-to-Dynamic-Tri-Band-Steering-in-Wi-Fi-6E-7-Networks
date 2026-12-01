@@ -134,10 +134,6 @@ For a separately served frontend, copy `frontend/.env.example` to
 Configure permitted CORS origins in the backend for that deployment.
 `npm run preview` previews a static build; it does not inherit the dev API proxy.
 
-The API has no user-authentication layer and includes control endpoints. The
-provided defaults are for local laboratory use. A public deployment requires
-an authenticated access layer and appropriate network access controls.
-
 
 ## 5. Inspect decisions, then apply steering
 
@@ -159,10 +155,7 @@ The dashboard's Start action also requires `BPI_ALLOW_CHANGES=true` and starts
 the CLI with `--apply`. Do not run a second CLI steering loop while the API
 already manages one. Dry-run still reads the AP and writes local diagnostics.
 
-The controller enforces a minimum per-station cooldown of 180 seconds in its
-decision path; configured rules can request a longer interval (the example
-environment requests 180 seconds). Verify actual
-request and association timestamps when reporting experiment transitions.
+
 
 ## API overview
 
@@ -182,10 +175,6 @@ request and association timestamps when reporting experiment transitions.
 | POST | `/api/steering/restart` | Restart the managed steering process |
 | GET | `/api/steering/logs` | Recent process logs |
 
-Use the dashboard's configuration form for the supported rule payload. RSSI
-and retry-history endpoints support optional filters such as `mac`, `band`
-and `interface`. Some API histories are maintained in memory and/or sampled
-when requested: keep the relevant monitoring views polling during recording.
 
 ## Export and reproduce experiments
 
@@ -198,26 +187,8 @@ The dashboard also provides spreadsheet exports in relevant monitoring views.
 Runtime databases, rules, SSH credentials and measurement exports are excluded
 from this source release. Record the actual `.env` settings, device rules,
 AP firmware, channels, bandwidths, traffic-generator settings and experiment
-timestamps alongside your measurements. The example thresholds do not prove
-that an earlier recording used the same values.
+timestamps alongside your measurements. 
 
-
-
-## Metric limitations
-
-- RSSI is read in dBm. A better RSSI does not by itself establish throughput
-  compliance or energy savings.
-- Throughput is derived from counters and elapsed time; it is not the radio's
-  advertised PHY rate. Missing/inactive intervals and interface changes matter.
-- Retry ratios may exceed 100% because multiple retries may be recorded for
-  one transmitted packet. They are not packet-loss probabilities.
-- The SSH client's fallback `total_airtime=0` is accompanied by
-  `airtime_available=false`. This is **not a measured zero utilization**.
-  Latency/loss and candidate-band values may be unavailable or estimated in
-  existing scoring paths. Inspect diagnostics before presenting them as direct
-  measurements of every band.
-- Controller scores and history gaps are not a substitute for an AP action log
-  confirming that a client accepted a steering request.
 
 
 ## Offline verification
@@ -246,9 +217,4 @@ See [preparation notes](docs/PREPARATION_NOTES.md) for verification of this rele
 | Graph request fails | Start the API and check Vite proxy / `VITE_API_URL` |
 | `hostapd_cli` lacks BSS-TM support | Inspect your installed wpad/hostapd build before changing packages |
 
-## Publication and licensing
 
-The dashboard template's MIT license is preserved in `frontend/LICENSE`.
-See [third-party notices](THIRD_PARTY_NOTICES.md) for attribution and branding.
-No license was supplied for the original backend; the owner must choose one
-before granting redistribution rights for the complete project.
