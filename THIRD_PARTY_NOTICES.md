@@ -12,8 +12,3 @@ they are not distributed in this source archive. See `requirements.txt`,
 The supplied project also contains institutional logos. Their presence does
 not establish permission to reuse the institution's name or branding. Check
 the relevant permissions before redistributing or repurposing those assets.
-
-No new license has been assigned to the project's original backend or custom
-modifications. The project owner must choose a license before describing the
-whole repository as open source. The template's MIT license is not a blanket
-license for all original code in this repository.
