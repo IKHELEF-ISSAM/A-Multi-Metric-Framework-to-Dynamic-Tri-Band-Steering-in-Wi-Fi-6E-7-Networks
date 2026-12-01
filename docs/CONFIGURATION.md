@@ -41,11 +41,6 @@ The experiment's actual MAC addresses and runtime state have been omitted.
 | `switch_threshold` | Required score improvement in existing decision paths |
 | `cooldown` | Requested per-device interval between switches, seconds |
 
-Environment defaults, `device_rules.py` defaults and API defaults are not
-identical in the supplied implementation. Explicit JSON rules avoid relying
-on an assumed common default. The preparation keeps those decision defaults
-unchanged; `.env.example` sets an explicit baseline for new runs.
-
 
 
 
